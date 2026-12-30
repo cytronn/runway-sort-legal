@@ -13,7 +13,7 @@ title: Runway Sort, politique de confidentialité / privacy policy
 
 Dernière mise à jour : 29 décembre 2026
 
-Ce qui change : les statistiques d'usage sont activées par défaut, sans question au premier lancement ; vous pouvez les désactiver à tout moment dans le menu « Confidentialité » du jeu, et un refus déjà donné est conservé. Le jeu affiche maintenant des publicités plein écran entre deux niveaux, à partir du niveau 5 (section 6). Il peut aussi vous prévenir quand la caisse de vos boutiques est pleine, si vous l'acceptez (section 3). Rien ne change pour les achats (Google Play).
+Ce qui change : les statistiques d'usage sont activées par défaut, sans question au premier lancement ; vous pouvez les désactiver à tout moment dans le menu « Confidentialité » du jeu, et un refus déjà donné est conservé. Le jeu affiche maintenant des publicités plein écran entre deux niveaux, à partir du niveau 5 (section 6). Il peut aussi vous prévenir quand la caisse de vos boutiques est pleine, si vous l'acceptez (section 3). Quelques événements de jeu partent aussi à Google Firebase Analytics, pour mesurer et mieux diffuser nos annonces ; le même interrupteur les arrête (section 5). Rien ne change pour les achats (Google Play).
 
 ### 1. Qui nous sommes
 
@@ -54,17 +54,25 @@ Tant que les statistiques sont activées, le jeu envoie les informations suivant
 - des informations techniques sur votre appareil, que la bibliothèque PostHog ajoute à chaque événement : le système et sa version (Android), le navigateur et sa version (ceux du composant WebView qui affiche le jeu), le type d'appareil et son modèle tels que l'indique le navigateur (ils peuvent être réduits à une valeur générique), la langue du navigateur, la largeur et la hauteur de l'écran et de la zone où le jeu s'affiche (valeurs exactes), l'heure de l'appareil, un identifiant de session et un identifiant de fenêtre tirés au hasard, un numéro tiré au hasard pour chaque événement, et la version de la bibliothèque. Le jeu ajoute lui-même à chaque événement un code court qui désigne la version du jeu installée (le même pour tous les joueurs de cette version). Le jeu retire de ces envois l'adresse de la page, le fuseau horaire et la chaîne complète d'identification du navigateur. Un événement distinct, envoyé seulement tant que les statistiques sont activées, ajoute des dimensions d'affichage arrondies : la hauteur de l'écran, deux hauteurs de la zone où s'affiche le jeu (celle de l'élément qui contient le jeu et celle de la fenêtre), un seul nombre pour les marges de sécurité que l'appareil signale en haut et en bas de l'écran (zéro s'il n'en signale pas), additionnées, et un classement de la version du composant WebView : inférieure à 140, supérieure ou égale à 140, ou inconnue. Chaque nombre est arrondi à la dizaine de points la plus proche. Cet événement est envoyé une fois à chaque démarrage du jeu tant que les statistiques sont activées, et de nouveau si vous les désactivez puis les réactivez. Ces informations, rapprochées de l'identifiant aléatoire, peuvent suffire à distinguer un appareil parmi d'autres ; nous ne les utilisons pas pour identifier une personne. Les envois ne comportent ni nom, ni e-mail, ni identifiant publicitaire, ni identifiant matériel ;
 - votre pays et votre continent, que PostHog déduit de l'adresse IP de votre appareil. Le jeu ne met pas votre adresse IP dans le contenu des envois ; le serveur de PostHog la reçoit avec chaque requête, comme tout serveur reçoit l'adresse de celui qui le contacte, avec les en-têtes techniques de la requête (navigateur et langue). Dans notre projet PostHog, l'adresse IP n'est pas conservée (réglage « Discard client IP data » activé le 23/12/2026), et une règle retire des événements la ville, les coordonnées, le code postal, les subdivisions, le fuseau horaire et le rayon de précision que PostHog déduit de l'adresse : nous ne conservons aucune position précise. Nous conservons le pays et le continent, qui sont des informations grossières.
 
-Ces envois passent par une connexion chiffrée (HTTPS) vers un seul serveur, eu.i.posthog.com. Les statistiques ne vont à aucun autre serveur, et la bibliothèque PostHog n'enregistre ni votre écran, ni vos touchers, ni de profil, et ne charge aucun script d'un autre serveur. Les publicités (section 6) et les achats (section 7) passent par Google, séparément.
+Ces envois passent par une connexion chiffrée (HTTPS) vers un seul serveur, eu.i.posthog.com. Les statistiques décrites dans cette section ne vont qu'à ce serveur ; un petit nombre d'événements part aussi à Google (section 5). La bibliothèque PostHog n'enregistre ni votre écran, ni vos touchers, ni de profil, et ne charge aucun script d'un autre serveur. Les publicités (section 6) et les achats (section 7) passent par Google, séparément.
 
-Nous utilisons ces informations pour une seule finalité : comprendre comment le jeu est utilisé, corriger les niveaux trop difficiles ou injustes, régler l'économie du jeu (pièces, vies, offres) et améliorer le jeu. Nous ne les utilisons pas pour vous identifier, vous contacter ou vous faire de la publicité, et nous ne les envoyons pas à Google.
+Nous utilisons ces informations pour une seule finalité : comprendre comment le jeu est utilisé, corriger les niveaux trop difficiles ou injustes, régler l'économie du jeu (pièces, vies, offres) et améliorer le jeu. Nous ne les utilisons pas pour vous identifier, vous contacter ou vous montrer des publicités ciblées. Ce qui part à Google, et pourquoi, est décrit à la section 5.
 
 Base légale : notre intérêt légitime à comprendre comment le jeu est utilisé et à l'améliorer (article 6, paragraphe 1, point f, du RGPD). Vous pouvez vous y opposer à tout moment, sans vous justifier, en désactivant les statistiques dans le menu « Confidentialité » du jeu ; l'envoi s'arrête aussitôt et ce que PostHog avait gardé sur l'appareil est effacé. Deux limites. D'abord, la bibliothèque peut réécrire son identifiant aléatoire sur l'appareil jusqu'au lancement suivant du jeu ; il est alors effacé, sans que vous ayez à faire quoi que ce soit. Ensuite, si le réseau a refusé un envoi juste avant la désactivation, une file de reprise peut le rejouer : quelques reprises, de plus en plus espacées, gardées en mémoire seulement et perdues quand le jeu est fermé ; ce sont des événements déjà capturés pendant que les statistiques étaient activées. Ce choix est séparé de celui des publicités (section 6).
 
-### 5. Notre prestataire PostHog
+### 5. PostHog et Google Firebase Analytics
 
 PostHog est le prestataire qui héberge ces données pour nous. Son avis de confidentialité : <https://posthog.com/privacy>. Notre projet PostHog est hébergé dans l'Union européenne.
 
 PostHog est une société américaine : des transferts hors de l'Espace économique européen ne sont pas exclus, par exemple pour son support. Pour en savoir plus, voyez l'avis de confidentialité de PostHog.
+
+**Google Firebase Analytics.** Tant que les statistiques sont activées, le jeu envoie aussi quelques événements à Google Firebase Analytics : niveau commencé, niveau gagné ou perdu (numéro du niveau, tranche de difficulté, numéro de la tentative et, à la fin, nombre de coups, durée, aides utilisées et façon dont la défaite est arrivée), et victoire du niveau 2. Google y ajoute de lui-même la première ouverture du jeu, les sessions, les écrans vus, les achats faits dans le jeu (produit et prix), des informations techniques sur l'appareil et sur l'application, une zone approximative et un identifiant propre à l'installation. L'identifiant aléatoire affiché dans le menu « Confidentialité » n'est pas envoyé à Firebase.
+
+Nous faisons de la publicité pour le jeu avec Google Ads. Ces événements nous disent si nos annonces amènent des joueurs qui jouent vraiment, et aident Google à mieux diffuser ces annonces. Google ne peut les utiliser pour cela, avec l'identifiant publicitaire d'Android, que si vous l'avez accepté dans le formulaire sur les publicités (section 6), là où il est requis : si vous refusez, ou tant que vous n'avez pas répondu, cet usage reste fermé. Nous n'autorisons pas Google à s'en servir pour personnaliser des publicités.
+
+Base légale : pour comprendre l'usage du jeu, la même que pour les autres statistiques (section 4) ; pour mesurer et diffuser nos annonces, votre consentement, là où le formulaire est requis.
+
+L'interrupteur « Envoyer des statistiques d'usage » arrête PostHog et Firebase ensemble. Google traite les données de Firebase selon ses règles (<https://policies.google.com/privacy>) et peut le faire hors de l'Espace économique européen.
 
 ### 6. Les publicités (Google AdMob)
 
@@ -77,13 +85,13 @@ Le jeu affiche des publicités fournies par Google AdMob, de deux sortes :
 
 - Les vidéos récompensées ne sont proposées qu'après avoir gagné le niveau 14 et vu l'écran de la porte.
 - Les publicités plein écran peuvent s'afficher à partir du niveau 5 : quand vous quittez l'écran de victoire de votre première victoire à partir de ce niveau, puis toutes les trois victoires. Elles ne s'affichent ni pendant un niveau, ni après une défaite, ni juste après une vidéo de doublement. Une partie des joueurs, tirée au hasard à l'installation (groupe « control », environ un sur cinq), n'en voit aucune.
-- Pour les préparer, le composant publicitaire de Google (Google Mobile Ads) peut démarrer et charger une publicité dès le lancement du jeu, avant le niveau 5. Il ne démarre jamais sans que votre choix le permette.
+- Pour les préparer, le composant publicitaire de Google (Google Mobile Ads) peut démarrer et charger une publicité dès le lancement du jeu, avant le niveau 5. Là où un formulaire de choix est requis, il ne démarre jamais avant votre réponse.
 
 **Votre choix.**
 
 - Au lancement, le jeu demande à Google, par son composant de consentement (User Messaging Platform), si un formulaire de choix est requis pour vous. Cette demande contacte Google à chaque lancement, même si vous n'avez pas encore vu de publicité.
 - Si Google exige ce formulaire (c'est le cas, selon Google, dans l'Espace économique européen, au Royaume-Uni et en Suisse), le jeu l'affiche une fois lancé, avant toute publicité. Rien n'est coché d'avance, et ce choix est séparé de celui des statistiques.
-- Si vous refusez, le jeu ne demande aucune publicité, n'affiche ni publicité plein écran ni bouton de vidéo ; il reste jouable. Si vous acceptez que Google stocke ou lise des informations sur votre appareil sans accepter la personnalisation, les publicités que vous voyez ne sont pas personnalisées ; elles ne reposent pas sur ce que vous avez fait avant. Ce que Google permet exactement selon vos réponses est décrit dans son formulaire.
+- Si vous refusez, le jeu reste jouable et transmet votre refus à Google. Le jeu peut encore demander des publicités : Google n'en fournit alors que si ses règles le permettent après un refus (Google les appelle « annonces limitées »), et elles ne sont pas personnalisées. Vous pouvez donc encore voir des publicités plein écran et des boutons de vidéo. Si vous acceptez que Google stocke ou lise des informations sur votre appareil sans accepter la personnalisation, les publicités que vous voyez ne sont pas personnalisées ; elles ne reposent pas sur ce que vous avez fait avant. Ce que Google permet exactement selon vos réponses est décrit dans son formulaire.
 - Là où Google n'exige pas de formulaire, aucun formulaire n'est affiché et les publicités peuvent être personnalisées, selon les règles de Google.
 - Vous pouvez changer ce choix dans le menu « Confidentialité » du jeu, avec le bouton « Gérer mes choix de confidentialité » ; il n'apparaît que si vous avez répondu à un formulaire. Vous pouvez aussi réinitialiser ou supprimer l'identifiant publicitaire dans les réglages d'Android.
 - Base légale : là où le formulaire est requis, votre consentement, donné séparément de celui des statistiques.
@@ -113,13 +121,13 @@ Les remboursements sont traités par Google Play selon sa politique. Google Play
 
 ### 8. Durée de conservation
 
-Les événements envoyés à PostHog ne sont pas conservés au-delà de ce qui est nécessaire à l'analyse du jeu. L'adresse IP n'est pas conservée dans notre projet (section 4). Les événements sur les pièces, les vies et les publicités suivent la même durée. Pour les données de Google (publicités et achats), voir les sections 6 et 7. Sur votre appareil, les données restent jusqu'à ce que vous les effaciez ou désinstalliez le jeu.
+Les événements envoyés à PostHog ne sont pas conservés au-delà de ce qui est nécessaire à l'analyse du jeu. L'adresse IP n'est pas conservée dans notre projet (section 4). Les événements sur les pièces, les vies et les publicités suivent la même durée. Les événements envoyés à Firebase sont gardés 2 mois dans Google Analytics, et les données rattachées à l'identifiant de votre installation 14 mois après votre dernière activité ; des totaux qui ne désignent personne peuvent être gardés plus longtemps. Pour les autres données de Google (publicités et achats), voir les sections 6 et 7. Sur votre appareil, les données restent jusqu'à ce que vous les effaciez ou désinstalliez le jeu.
 
 ### 9. Vos droits
 
 Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, la limitation ou l'opposition au traitement, et la portabilité. Vous pouvez désactiver les statistiques à tout moment dans le jeu, et retirer votre consentement aux publicités (section 6), sans effet sur ce qui a été fait avant.
 
-Pour exercer vos droits sur les statistiques, écrivez-nous à arnaud.villani@gmail.com en indiquant l'identifiant affiché dans le menu « Confidentialité » du jeu : sans lui, nous ne pouvons pas retrouver vos données, car nous ne connaissons ni votre nom ni votre e-mail. Nous répondons dans un délai d'un mois. Avec cet identifiant, nous retrouvons et supprimons les événements qui le portent dans notre projet PostHog.
+Pour exercer vos droits sur les statistiques, écrivez-nous à arnaud.villani@gmail.com en indiquant l'identifiant affiché dans le menu « Confidentialité » du jeu : sans lui, nous ne pouvons pas retrouver vos données, car nous ne connaissons ni votre nom ni votre e-mail. Nous répondons dans un délai d'un mois. Avec cet identifiant, nous retrouvons et supprimons les événements qui le portent dans notre projet PostHog. Il ne permet pas de retrouver ceux envoyés à Firebase, qui ne le portent pas : pour arrêter cet envoi, désactivez les statistiques.
 
 Pour les publicités, nous ne connaissons pas votre identifiant publicitaire et nous ne pouvons pas retrouver vos données chez Google. Vous pouvez réinitialiser ou supprimer cet identifiant dans les réglages d'Android, et changer votre choix dans le jeu (section 6). Pour exercer vos droits auprès de Google, pour les publicités comme pour les achats faits avec Google Play : <https://myaccount.google.com> et <https://policies.google.com/privacy>.
 
@@ -143,7 +151,7 @@ Ce texte décrit nos pratiques ; il ne constitue pas un conseil juridique.
 
 Last updated: 29 December 2026
 
-What changes: usage statistics are on by default, with no question on first launch; you can turn them off at any time in the game's "Privacy" menu, and a refusal already given is kept. The game now shows full-screen ads between levels, from level 5 (section 6). It can also tell you when the till of your boutiques is full, if you accept (section 3). Nothing changes for purchases (Google Play).
+What changes: usage statistics are on by default, with no question on first launch; you can turn them off at any time in the game's "Privacy" menu, and a refusal already given is kept. The game now shows full-screen ads between levels, from level 5 (section 6). It can also tell you when the till of your boutiques is full, if you accept (section 3). A few game events also go to Google Firebase Analytics, to measure and better deliver our ads; the same switch stops them (section 5). Nothing changes for purchases (Google Play).
 
 ### 1. Who we are
 
@@ -184,17 +192,25 @@ While statistics are on, the game sends the following to our provider PostHog:
 - technical information about your device, which the PostHog library adds to every event: the system and its version (Android), the browser and its version (those of the WebView component that displays the game), the device type and its model as the browser reports them (they may be reduced to a generic value), the browser language, the width and height of the screen and of the area where the game is displayed (exact values), the device's clock time, a session identifier and a window identifier drawn at random, a number drawn at random for each event, and the library version. The game itself adds to every event a short code that names the installed version of the game (the same for every player of that version). The game removes from these requests the page address, the time zone and the full identification string of the browser. A separate event, sent only while statistics are on, adds rounded display dimensions: the height of the screen, two heights of the area where the game is displayed (that of the element that holds the game and that of the window), one single number for the safe-area margins the device reports at the top and bottom of the screen (zero if it reports none), added together, and a bucket for the version of the WebView component: below 140, 140 or above, or unknown. Each number is rounded to the nearest ten points. This event is sent once at each start of the game while statistics are on, and again if you turn them off and then on again. This information, taken together with the random identifier, may be enough to tell one device apart from others; we do not use it to identify a person. The requests hold no name, no e-mail, no advertising identifier and no hardware identifier;
 - your country and continent, which PostHog infers from your device's IP address. The game does not put your IP address in the content of its requests; PostHog's server receives it with every request, as any server receives the address of whoever contacts it, together with the technical headers of the request (browser and language). In our PostHog project, the IP address is not kept ("Discard client IP data" setting switched on on 23 December 2026), and a rule removes from the events the city, the coordinates, the postal code, the subdivisions, the time zone and the accuracy radius that PostHog infers from the address: we keep no precise location. We keep the country and the continent, which are coarse information.
 
-Data is sent over an encrypted connection (HTTPS) to a single server, eu.i.posthog.com. The statistics go to no other server, and the PostHog library records neither your screen, nor your taps, nor a profile, and loads no script from another server. Ads (section 6) and purchases (section 7) go through Google, separately.
+Data is sent over an encrypted connection (HTTPS) to a single server, eu.i.posthog.com. The statistics described in this section go only to this server; a small number of events also goes to Google (section 5). The PostHog library records neither your screen, nor your taps, nor a profile, and loads no script from another server. Ads (section 6) and purchases (section 7) go through Google, separately.
 
-We use this information for one purpose: to understand how the game is used, fix levels that are too hard or unfair, tune the game's economy (coins, lives, offers) and improve the game. We do not use it to identify you, contact you or show you ads, and we do not send it to Google.
+We use this information for one purpose: to understand how the game is used, fix levels that are too hard or unfair, tune the game's economy (coins, lives, offers) and improve the game. We do not use it to identify you, contact you or show you targeted ads. What goes to Google, and why, is described in section 5.
 
 Legal basis: our legitimate interest in understanding how the game is used and improving it (Article 6(1)(f) GDPR). You can object at any time, without giving a reason, by turning statistics off in the game's "Privacy" menu; sending stops immediately and what PostHog had kept on the device is erased. Two limits. First, the library may write its random identifier back on the device until the game is next launched; it is then erased, without you having to do anything. Second, if the network refused a request just before you turned statistics off, a replay queue may replay it: a few retries, more and more spaced out, kept in memory only and lost when the game is closed; these are events already captured while statistics were on. This choice is separate from the one about ads (section 6).
 
-### 5. Our provider PostHog
+### 5. PostHog and Google Firebase Analytics
 
 PostHog is the provider that hosts this data for us. Its privacy notice: <https://posthog.com/privacy>. Our PostHog project is hosted in the European Union.
 
 PostHog is a US company: transfers outside the European Economic Area are not ruled out, for example for its support. To learn more, see PostHog's privacy notice.
+
+**Google Firebase Analytics.** While statistics are on, the game also sends a few events to Google Firebase Analytics: level started, level won or lost (level number, difficulty band, attempt number and, at the end, number of moves, duration, aids used and how the loss happened), and the win of level 2. Google adds by itself the first opening of the game, sessions, screens viewed, purchases made in the game (product and price), technical information about the device and the app, an approximate area and an identifier specific to the installation. The random identifier shown in the "Privacy" menu is not sent to Firebase.
+
+We advertise the game with Google Ads. These events tell us whether our ads bring players who really play, and help Google deliver those ads better. Google can use them for this, with Android's advertising identifier, only if you agreed to it in the ads form (section 6), where that form is required: if you refuse, or until you have answered, this use stays closed. We do not allow Google to use them to personalise ads.
+
+Legal basis: to understand how the game is used, the same as for the other statistics (section 4); to measure and deliver our ads, your consent, where the form is required.
+
+The "Send usage statistics" switch stops PostHog and Firebase together. Google handles Firebase data under its own rules (<https://policies.google.com/privacy>) and may do so outside the European Economic Area.
 
 ### 6. Ads (Google AdMob)
 
@@ -207,13 +223,13 @@ The game shows ads provided by Google AdMob, of two kinds:
 
 - Rewarded videos are offered only after you have won level 14 and seen the door screen.
 - Full-screen ads can appear from level 5: when you leave the win screen of your first win from that level on, then every three wins. They do not appear during a level, after a loss, or right after a doubling video. Some players, drawn at random at install ("control" group, about one in five), see none.
-- To prepare them, Google's ad component (Google Mobile Ads) may start and load an ad as soon as the game is launched, before level 5. It never starts unless your choice allows it.
+- To prepare them, Google's ad component (Google Mobile Ads) may start and load an ad as soon as the game is launched, before level 5. Where a choice form is required, it never starts before you have answered.
 
 **Your choice.**
 
 - At launch, the game asks Google, through its consent component (User Messaging Platform), whether a choice form is required for you. This request contacts Google at every launch, even if you have not yet seen an ad.
 - If Google requires that form (according to Google, this is the case in the European Economic Area, the United Kingdom and Switzerland), the game shows it once it has started, before any ad. Nothing is pre-ticked, and this choice is separate from the one about statistics.
-- If you refuse, the game requests no ad and shows neither full-screen ads nor video buttons; it stays playable. If you allow Google to store or read information on your device without accepting personalisation, the ads you see are not personalised; they are not based on what you did before. What Google allows exactly depending on your answers is described in its form.
+- If you refuse, the game stays playable and passes your refusal to Google. The game may still request ads: Google then provides some only if its rules allow it after a refusal (Google calls them "limited ads"), and they are not personalised. You may therefore still see full-screen ads and video buttons. If you allow Google to store or read information on your device without accepting personalisation, the ads you see are not personalised; they are not based on what you did before. What Google allows exactly depending on your answers is described in its form.
 - Where Google does not require a form, no form is shown and ads may be personalised, under Google's rules.
 - You can change this choice in the game's "Privacy" menu, with the "Manage my privacy choices" button; it appears only if you have answered a form. You can also reset or delete the advertising identifier in Android settings.
 - Legal basis: where the form is required, your consent, given separately from the one for statistics.
@@ -243,13 +259,13 @@ Refunds are handled by Google Play under its policy. Google Play keeps your purc
 
 ### 8. How long data is kept
 
-Events sent to PostHog are not kept beyond what is needed to analyse the game. The IP address is not kept in our project (section 4). The coin, life and ad events follow the same period. For Google's data (ads and purchases), see sections 6 and 7. On your device, data stays until you clear it or uninstall the game.
+Events sent to PostHog are not kept beyond what is needed to analyse the game. The IP address is not kept in our project (section 4). The coin, life and ad events follow the same period. Events sent to Firebase are kept for 2 months in Google Analytics, and the data tied to your installation's identifier for 14 months after your last activity; totals that identify no one may be kept longer. For Google's other data (ads and purchases), see sections 6 and 7. On your device, data stays until you clear it or uninstall the game.
 
 ### 9. Your rights
 
 You can ask for access to your data, its correction or erasure, restriction of or objection to its processing, and portability. You can turn statistics off at any time in the game, and withdraw your consent to ads (section 6), without affecting what was done before.
 
-To exercise your rights over the statistics, write to arnaud.villani@gmail.com and include the identifier shown in the game's "Privacy" menu: without it we cannot find your data, because we know neither your name nor your e-mail. We answer within one month. With that identifier, we find and delete the events that carry it in our PostHog project.
+To exercise your rights over the statistics, write to arnaud.villani@gmail.com and include the identifier shown in the game's "Privacy" menu: without it we cannot find your data, because we know neither your name nor your e-mail. We answer within one month. With that identifier, we find and delete the events that carry it in our PostHog project. It cannot be used to find those sent to Firebase, which do not carry it: to stop that sending, turn statistics off.
 
 For ads, we do not know your advertising identifier and cannot find your data at Google. You can reset or delete that identifier in Android settings, and change your choice in the game (section 6). To exercise your rights with Google, for ads as for purchases made with Google Play: <https://myaccount.google.com> and <https://policies.google.com/privacy>.
 
